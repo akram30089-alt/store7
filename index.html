@@ -6,33 +6,41 @@
   <title>كروم ستور — شحن جواهر فري فاير</title>
   <style>
     :root {
-      --bg: #070d1a;
-      --panel: #101b31;
-      --panel-2: #0a1222;
-      --border: #233556;
+      --bg: #050b16;
+      --panel: rgba(15, 27, 50, 0.92);
+      --panel-2: #0a1426;
+      --border: rgba(125, 211, 252, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #0284c7;
+      --accent-2: #0ea5e9;
       --ok: #22c55e;
       --wait: #f59e0b;
       --no: #ef4444;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 18px;
+      padding: 14px 14px 88px;
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #132547 0%, var(--bg) 58%);
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(700px 380px at 10% 10%, rgba(14, 165, 233, 0.14), transparent 60%),
+        var(--bg);
       color: var(--text);
     }
-    .wrap { max-width: 880px; margin: 0 auto; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
     .hero {
-      background: linear-gradient(135deg, #13274c 0%, #0c162b 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(20, 42, 82, 0.95), rgba(9, 18, 36, 0.96));
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
     .hero-top {
       display: flex;
@@ -41,198 +49,242 @@
       justify-content: space-between;
       gap: 10px;
     }
-    h1 { margin: 0; font-size: 26px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: grid; place-items: center; font-size: 22px; font-weight: 900; color: #04101f;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.3px; }
+    .hero-sub { color: #cbd5e1; font-size: 13px; margin-top: 2px; }
     .pill {
-      background: rgba(34, 197, 94, 0.14);
+      background: rgba(34, 197, 94, 0.15);
       color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      padding: 5px 12px;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
     }
-    .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .chip {
-      background: var(--panel-2);
+      background: rgba(10, 20, 38, 0.85);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
+      color: #e2e8f0;
     }
+    .chip strong { color: var(--accent); }
+
     .panel {
       background: var(--panel);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
-    .grid {
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+    }
+    h2 { margin: 0; font-size: 19px; }
+    .sub-line { color: var(--muted); font-size: 13px; margin-top: 5px; }
+
+    .pkg-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-top: 14px;
     }
-    .pkg {
-      background: var(--panel-2);
+    @media (min-width: 560px) {
+      .pkg-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pkg-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(14, 26, 49, 0.96), rgba(9, 17, 33, 0.98));
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 15px;
       cursor: pointer;
-      transition: 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .pkg:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .pkg.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .pkg.disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .pkg-name { direction: ltr; text-align: left; font-weight: 700; font-size: 15px; }
-    .pkg-price { color: var(--accent); font-weight: 800; font-size: 19px; margin-top: 6px; }
-    .state { font-size: 12px; margin-top: 6px; font-weight: 700; }
-    .ok { color: var(--ok); }
-    .wait { color: var(--wait); }
-    .no { color: var(--no); }
-    label { display: block; margin: 14px 0 6px; font-size: 14px; color: #cbd5e1; }
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #334b73;
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 14px;
-      font-family: inherit;
+    .pkg-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.65); }
+    .pkg-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(19, 44, 78, 0.98), rgba(10, 22, 42, 0.98));
+      box-shadow: 0 0 0 1px var(--accent), 0 12px 24px rgba(2, 132, 199, 0.25);
     }
-    .btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 13px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #04101f;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      text-align: center;
-    }
-    .btn.wa {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      color: #04160b;
-    }
-    .btn.ghost {
-      background: #1a2842;
-      color: #e2e8f0;
-      border: 1px solid var(--border);
-    }
-    .sham {
-      margin-top: 14px;
-      background: var(--panel-2);
-      border: 1px dashed var(--accent);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .code { font-family: monospace; font-size: 13px; word-break: break-all; color: #bae6fd; }
-    .small-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 0;
-      background: #0ea5e9;
-      color: #04101f;
+    .pkg-card.disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .status-tag {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
       font-weight: 700;
-      cursor: pointer;
     }
-    .receipt {
-      display: none;
-      margin-top: 14px;
+    .status-tag.off {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: grid; place-items: center; font-size: 21px;
+    }
+    .pkg-title {
+      direction: ltr; text-align: left;
+      font-weight: 800; font-size: 16.5px; margin-top: 11px;
+    }
+    .pkg-bottom {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px;
+    }
+    .pkg-desc { color: var(--muted); font-size: 12.5px; }
+    .pkg-price { color: var(--accent); font-weight: 900; font-size: 19px; white-space: nowrap; }
+
+    .sham-box {
+      margin-top: 16px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(10, 20, 38, 0.96));
+      border: 1px dashed rgba(56, 189, 248, 0.65);
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .sham-title { font-weight: 800; font-size: 14.5px; }
+    .sham-code {
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 11px;
       background: var(--panel-2);
-      border: 1px solid var(--ok);
-      border-radius: 12px;
-      padding: 12px;
-      white-space: pre-line;
-      font-size: 13px;
-      line-height: 1.7;
+      border: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 12.5px;
+      color: #bae6fd;
+      word-break: break-all;
     }
-    .track-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+    .copy-sham-btn {
+      width: 100%; margin-top: 11px; padding: 12px; border: 0; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04101f; font-weight: 900; font-size: 15px; cursor: pointer;
     }
-    .track-row input { flex: 1 1 240px; margin: 0; }
+    .copy-msg { font-size: 12px; color: #86efac; margin-top: 6px; min-height: 18px; font-weight: 700; }
+
+    label { display: block; margin: 13px 0 6px; font-size: 13.5px; color: #cbd5e1; font-weight: 600; }
+    input, textarea {
+      width: 100%; padding: 12px 13px; border-radius: 13px;
+      border: 1px solid #304970; background: var(--panel-2); color: var(--text);
+      font-size: 14px; font-family: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+
+    .btn {
+      width: 100%; margin-top: 11px; padding: 13px; border: 0; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #04101f; font-weight: 900; font-size: 15px; cursor: pointer;
+      text-decoration: none; display: block; text-align: center;
+    }
+    .btn.wa { background: linear-gradient(135deg, #16a34a, #22c55e); color: #04160b; }
+    .btn.ghost { background: rgba(26, 40, 66, 0.9); color: #e2e8f0; border: 1px solid var(--border); }
+
+    .receipt {
+      display: none; margin-top: 13px; background: var(--panel-2);
+      border: 1px solid rgba(34, 197, 94, 0.6); border-radius: 14px;
+      padding: 13px; white-space: pre-line; font-size: 13px; line-height: 1.75;
+    }
+    .track-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+    .track-row input { flex: 1 1 210px; margin: 0; }
     .track-row button { width: auto; margin: 0; padding: 0 18px; }
+
     .admin { display: none; margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 14px; }
     .row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      font-size: 13px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--panel-2); border: 1px solid var(--border); padding: 10px 12px;
+      border-radius: 12px; margin-bottom: 8px; font-size: 13px;
     }
-    .row input.price-input { width: 135px; padding: 7px 10px; font-size: 13px; }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .row input.price-input { width: 125px; padding: 7px 10px; font-size: 13px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .badge.wait { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
     .badge.done { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
-    .note { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.6; }
+    .small-btn {
+      padding: 7px 12px; border-radius: 9px; border: 0;
+      background: #0ea5e9; color: #04101f; font-weight: 800; cursor: pointer;
+    }
+
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(7, 14, 28, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+    }
+    .sticky-inner {
+      max-width: 760px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .sticky-meta { font-size: 12.5px; color: var(--muted); }
+    .sticky-price { font-size: 16px; font-weight: 900; color: var(--accent); }
+    .sticky-btn {
+      padding: 10px 18px; border-radius: 12px; border: 0;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04101f; font-weight: 900; text-decoration: none; white-space: nowrap;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
       <div class="hero-top">
-        <h1>كروم ستور</h1>
-        <span class="pill">متاح للشحن الفوري</span>
+        <div class="brand">
+          <div class="brand-logo">C</div>
+          <div>
+            <h1>كروم ستور</h1>
+            <div class="hero-sub">شحن جواهر فري فاير • الدفع بالليرة السورية (ل.س)</div>
+          </div>
+        </div>
+        <span class="pill">● متاح للشحن الفوري</span>
       </div>
-      <div class="sub">شحن جواهر فري فاير فقط • الأسعار بالليرة السورية (ل.س) • الدفع: شام كاش</div>
       <div class="chips">
         <span class="chip">بدون بيع حسابات</span>
         <span class="chip">بدون شحن ببجي</span>
-        <span class="chip" id="summaryChip">الإجمالي المحدد: —</span>
+        <span class="chip" id="summaryChip">المحدد: <strong>139 ل.س</strong></span>
       </div>
     </div>
 
     <div class="panel">
-      <h2 style="margin:0 0 12px;font-size:18px;">اختر الباقة</h2>
-      <div class="grid" id="pkgs"></div>
-
-      <label for="pid">معرف اللاعب (Player ID)</label>
-      <input id="pid" inputmode="numeric" placeholder="أدخل ID حساب فري فاير" />
-
-      <label for="tx">رقم عملية أو ملاحظة شام كاش</label>
-      <input id="tx" placeholder="مثال: تم التحويل عبر شام كاش" />
-
-      <button class="btn" id="submitOrder">تجهيز وحفظ الطلب</button>
-      <a class="btn wa" id="waLink" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
-
-      <div class="sham">
-        <div>
-          <div style="font-size:12px;color:#94a3b8;">رمز التحويل — شام كاش</div>
-          <div class="code" id="shamCode">55efa5e2a5cc5560bd18c50db43698b8</div>
-        </div>
-        <button class="small-btn" id="copyBtn">نسخ الرمز</button>
+      <div class="panel-head">
+        <h2>اختر باقة فري فاير</h2>
+        <span class="sub-line" id="paySubLine">شام كاش • واتساب: 994894597</span>
       </div>
 
-      <div class="receipt" id="receipt"></div>
+      <div class="pkg-list" id="pkgs"></div>
+
+      <div class="sham-box">
+        <div class="sham-title">رمز التحويل — شام كاش (انسخه قبل التحويل)</div>
+        <div class="sham-code" id="shamCode">55efa5e2a5cc5560bd18c50db43698b8</div>
+        <button class="copy-sham-btn" id="copyBtn">نسخ رمز شام كاش</button>
+        <div class="copy-msg" id="copyMsg"></div>
+      </div>
+
+      <div id="orderForm">
+        <label for="pid">معرف اللاعب (Player ID)</label>
+        <input id="pid" inputmode="numeric" placeholder="أدخل ID حساب فري فاير" />
+
+        <label for="tx">رقم عملية أو ملاحظة شام كاش</label>
+        <input id="tx" placeholder="مثال: تم التحويل عبر شام كاش" />
+
+        <button class="btn" id="submitOrder">تجهيز وحفظ الطلب</button>
+        <a class="btn wa" id="waLink" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+        <div class="receipt" id="receipt"></div>
+      </div>
     </div>
 
     <div class="panel">
-      <h2 style="margin:0 0 6px;font-size:18px;">تتبع طلبي</h2>
-      <div class="note">أدخل رقم الطلب (مثل ORD-101) أو معرف اللاعب (Player ID) لمعرفة هل الطلب قيد التنفيذ أو تم الشحن.</div>
+      <h2>تتبع طلبي</h2>
+      <div class="sub-line">أدخل رقم الطلب (مثل ORD-101) أو معرف اللاعب لمعرفة حالة الشحن.</div>
       <div class="track-row">
         <input id="trackQuery" placeholder="رقم الطلب أو Player ID" />
         <button class="btn" id="trackBtn">بحث</button>
@@ -243,16 +295,16 @@
     <div class="panel">
       <button class="btn ghost" id="adminToggle">لوحة الإدارة</button>
       <div class="admin" id="adminBox">
-        <label for="phoneInput">رقم واتساب استقبال الطلبات (بدون 0 دولي أو مع 963)</label>
+        <label for="phoneInput">رقم واتساب استقبال الطلبات</label>
         <div class="track-row">
           <input id="phoneInput" value="994894597" />
           <button class="small-btn" id="savePhoneBtn">حفظ الرقم</button>
         </div>
 
-        <div style="font-size:13px;color:#94a3b8;margin:14px 0 8px;">التحكم بالأسعار (ل.س) والتفعيل:</div>
+        <div class="sub-line" style="margin:14px 0 8px;">التحكم بالأسعار (ل.س) والتفعيل:</div>
         <div id="adminPkgs"></div>
 
-        <div style="font-size:13px;color:#94a3b8;margin:14px 0 8px;">الطلبات وإدارة الحالة:</div>
+        <div class="sub-line" style="margin:14px 0 8px;">الطلبات وإدارة الحالة:</div>
         <div id="ordersList"></div>
 
         <div class="track-row" style="margin-top:12px;">
@@ -265,23 +317,33 @@
     </div>
   </div>
 
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div>
+        <div class="sticky-meta" id="stickyPkg">Diamonds 10 + 100</div>
+        <div class="sticky-price" id="stickyPrice">139 ل.س</div>
+      </div>
+      <a class="sticky-btn" href="#orderForm">إتمام الطلب</a>
+    </div>
+  </div>
+
   <script>
     const ADMIN_PASS = "123890";
     const SHAM_CODE = "55efa5e2a5cc5560bd18c50db43698b8";
     const KEYS = {
-      pkgs: "chrome_store_syp_pkgs_v2",
-      orders: "chrome_store_syp_orders_v2",
-      phone: "chrome_store_syp_phone_v2"
+      pkgs: "chrome_store_syp_pkgs_v4",
+      orders: "chrome_store_syp_orders_v4",
+      phone: "chrome_store_syp_phone_v4"
     };
 
     const defaultPkgs = [
-      { name: "Diamonds 10 + 100", price: 139, available: true },
-      { name: "Diamonds 21 + 210", price: 279, available: true },
-      { name: "Diamonds 53 + 530", price: 698, available: true },
-      { name: "Diamonds 108 + 1080", price: 1397, available: true },
-      { name: "Diamonds 220 + 2200", price: 2788, available: true },
-      { name: "Weekly Membership", price: 292, available: true },
-      { name: "Monthly Membership", price: 1460, available: true }
+      { name: "Diamonds 10 + 100", desc: "جواهر", icon: "💎", price: 139, available: true },
+      { name: "Weekly Membership", desc: "عضوية أسبوعية", icon: "🎟️", price: 292, available: true },
+      { name: "Monthly Membership", desc: "عضوية شهرية", icon: "👑", price: 1460, available: true },
+      { name: "Diamonds 21 + 210", desc: "باقة صغيرة", icon: "🔹", price: 279, available: true },
+      { name: "Diamonds 53 + 530", desc: "حقيبة جواهر", icon: "💼", price: 698, available: true },
+      { name: "Diamonds 108 + 1080", desc: "صندوق متوسط", icon: "📦", price: 1397, available: true },
+      { name: "Diamonds 220 + 2200", desc: "صندوق كبير", icon: "🧰", price: 2788, available: true }
     ];
 
     let pkgs = JSON.parse(localStorage.getItem(KEYS.pkgs) || "null") || defaultPkgs;
@@ -330,6 +392,7 @@
         ? buildOrderText(lastOrder)
         : `طلب شحن — كروم ستور\nالباقة: ${p.name}\nالسعر: ${fmtSyp(p.price)}\nPlayer ID: ${pid}\nالدفع: شام كاش (${SHAM_CODE})${tx ? `\nملاحظة: ${tx}` : ""}`;
       document.getElementById("waLink").href = `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
+      document.getElementById("paySubLine").textContent = `شام كاش • واتساب: ${phoneRaw}`;
     }
 
     function renderPkgs() {
@@ -337,11 +400,17 @@
       wrap.innerHTML = "";
       pkgs.forEach((p, i) => {
         const el = document.createElement("div");
-        el.className = "pkg" + (p.available ? "" : " disabled") + (i === selected && p.available ? " active" : "");
+        el.className = "pkg-card" + (p.available ? "" : " disabled") + (i === selected && p.available ? " active" : "");
         el.innerHTML =
-          `<div class="pkg-name">${p.name}</div>` +
-          `<div class="pkg-price">${fmtSyp(p.price)}</div>` +
-          `<div class="state ${p.available ? "ok" : "no"}">${p.available ? "متوفر" : "غير متوفر حالياً"}</div>`;
+          `<div class="pkg-top">` +
+            `<span class="status-tag ${p.available ? "" : "off"}">${p.available ? "متوفر" : "غير متوفر"}</span>` +
+            `<div class="icon-box">${p.icon || "💎"}</div>` +
+          `</div>` +
+          `<div class="pkg-title">${p.name}</div>` +
+          `<div class="pkg-bottom">` +
+            `<span class="pkg-desc">${p.desc || "باقة فري فاير"}</span>` +
+            `<span class="pkg-price">${fmtSyp(p.price)}</span>` +
+          `</div>`;
         if (p.available) {
           el.onclick = () => { selected = i; renderPkgs(); updateWaLink(); };
         }
@@ -349,13 +418,19 @@
       });
 
       const active = pkgs[selected];
-      document.getElementById("summaryChip").textContent =
-        active && active.available ? `الإجمالي المحدد: ${fmtSyp(active.price)}` : "لا توجد باقة متاحة";
+      if (active && active.available) {
+        document.getElementById("summaryChip").innerHTML = `المحدد: <strong>${fmtSyp(active.price)}</strong>`;
+        document.getElementById("stickyPkg").textContent = active.name;
+        document.getElementById("stickyPrice").textContent = fmtSyp(active.price);
+      } else {
+        document.getElementById("summaryChip").innerHTML = `المحدد: <strong>—</strong>`;
+        document.getElementById("stickyPkg").textContent = "لا توجد باقة متاحة";
+        document.getElementById("stickyPrice").textContent = "—";
+      }
     }
 
     function renderAdmin() {
       document.getElementById("phoneInput").value = phoneRaw;
-
       const adminPkgs = document.getElementById("adminPkgs");
       adminPkgs.innerHTML = "";
       pkgs.forEach((p, i) => {
@@ -369,9 +444,7 @@
           `</div>`;
         row.querySelector(`[data-p="${i}"]`).onchange = (e) => {
           pkgs[i].price = Math.max(0, Number(e.target.value || 0));
-          saveAll();
-          renderPkgs();
-          updateWaLink();
+          saveAll(); renderPkgs(); updateWaLink();
         };
         row.querySelector(`[data-t="${i}"]`).onclick = () => {
           pkgs[i].available = !pkgs[i].available;
@@ -379,10 +452,7 @@
             const next = pkgs.findIndex(x => x.available);
             selected = next === -1 ? 0 : next;
           }
-          saveAll();
-          renderPkgs();
-          renderAdmin();
-          updateWaLink();
+          saveAll(); renderPkgs(); renderAdmin(); updateWaLink();
         };
         adminPkgs.appendChild(row);
       });
@@ -398,9 +468,7 @@
           `<button class="small-btn" style="background:${isDone ? "#f59e0b" : "#22c55e"};">${isDone ? "إعادة لقيد التنفيذ" : "تم الشحن"}</button>`;
         row.querySelector("button").onclick = () => {
           o.status = isDone ? "قيد التنفيذ (انتظار)" : "تم الشحن";
-          saveAll();
-          renderAdmin();
-          renderTracking();
+          saveAll(); renderAdmin(); renderTracking();
         };
         ordersList.appendChild(row);
       });
@@ -421,9 +489,9 @@
       }).join("");
     }
 
-    document.getElementById("copyBtn").onclick = () => {
-      navigator.clipboard?.writeText(SHAM_CODE);
-      alert("تم نسخ رمز شام كاش.");
+    document.getElementById("copyBtn").onclick = async () => {
+      try { await navigator.clipboard?.writeText(SHAM_CODE); } catch {}
+      document.getElementById("copyMsg").textContent = "تم نسخ رمز شام كاش ✓";
     };
 
     document.getElementById("submitOrder").onclick = () => {
@@ -435,10 +503,7 @@
 
       const order = {
         id: "ORD-" + (100 + orders.length + 1),
-        pkg: p.name,
-        price: p.price,
-        pid,
-        tx,
+        pkg: p.name, price: p.price, pid, tx,
         status: "قيد التنفيذ (انتظار)"
       };
       orders.push(order);
@@ -450,9 +515,7 @@
       rec.textContent = buildOrderText(order);
 
       document.getElementById("trackQuery").value = order.id;
-      renderTracking();
-      renderAdmin();
-      updateWaLink();
+      renderTracking(); renderAdmin(); updateWaLink();
     };
 
     document.getElementById("pid").oninput = updateWaLink;
@@ -471,8 +534,7 @@
 
     document.getElementById("savePhoneBtn").onclick = () => {
       phoneRaw = document.getElementById("phoneInput").value.trim() || "994894597";
-      saveAll();
-      updateWaLink();
+      saveAll(); updateWaLink();
       alert("تم حفظ رقم واتساب: " + normalizeWaPhone(phoneRaw));
     };
 
@@ -486,10 +548,7 @@
         if (Array.isArray(data.pkgs)) pkgs = data.pkgs;
         if (Array.isArray(data.orders)) orders = data.orders;
         if (data.phoneRaw) phoneRaw = String(data.phoneRaw);
-        saveAll();
-        renderPkgs();
-        renderAdmin();
-        updateWaLink();
+        saveAll(); renderPkgs(); renderAdmin(); updateWaLink();
         alert("تم الاستيراد بنجاح.");
       } catch {
         alert("صيغة JSON غير صحيحة.");
@@ -499,10 +558,7 @@
     document.getElementById("resetPkgsBtn").onclick = () => {
       pkgs = JSON.parse(JSON.stringify(defaultPkgs));
       selected = 0;
-      saveAll();
-      renderPkgs();
-      renderAdmin();
-      updateWaLink();
+      saveAll(); renderPkgs(); renderAdmin(); updateWaLink();
     };
 
     renderPkgs();
