@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كروم ستور — شحن جواهر فري فاير</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --panel: #101b31;
+      --panel-2: #0a1222;
+      --border: #233556;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --ok: #22c55e;
+      --wait: #f59e0b;
+      --no: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #132547 0%, var(--bg) 58%);
+      color: var(--text);
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #13274c 0%, #0c162b 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .pill {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .pkg {
+      background: var(--panel-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .pkg:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .pkg.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .pkg.disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .pkg-name { direction: ltr; text-align: left; font-weight: 700; font-size: 15px; }
+    .pkg-price { color: var(--accent); font-weight: 800; font-size: 19px; margin-top: 6px; }
+    .state { font-size: 12px; margin-top: 6px; font-weight: 700; }
+    .ok { color: var(--ok); }
+    .wait { color: var(--wait); }
+    .no { color: var(--no); }
+    label { display: block; margin: 14px 0 6px; font-size: 14px; color: #cbd5e1; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #334b73;
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #04101f;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn.wa {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #04160b;
+    }
+    .btn.ghost {
+      background: #1a2842;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+    .sham {
+      margin-top: 14px;
+      background: var(--panel-2);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .code { font-family: monospace; font-size: 13px; word-break: break-all; color: #bae6fd; }
+    .small-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 0;
+      background: #0ea5e9;
+      color: #04101f;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .receipt {
+      display: none;
+      margin-top: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--ok);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-line;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .track-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .track-row input { flex: 1 1 240px; margin: 0; }
+    .track-row button { width: auto; margin: 0; padding: 0 18px; }
+    .admin { display: none; margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 14px; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .row input.price-input { width: 135px; padding: 7px 10px; font-size: 13px; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.wait { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge.done { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .note { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-top">
+        <h1>كروم ستور</h1>
+        <span class="pill">متاح للشحن الفوري</span>
+      </div>
+      <div class="sub">شحن جواهر فري فاير فقط • الأسعار بالليرة السورية (ل.س) • الدفع: شام كاش</div>
+      <div class="chips">
+        <span class="chip">بدون بيع حسابات</span>
+        <span class="chip">بدون شحن ببجي</span>
+        <span class="chip" id="summaryChip">الإجمالي المحدد: —</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 12px;font-size:18px;">اختر الباقة</h2>
+      <div class="grid" id="pkgs"></div>
+
+      <label for="pid">معرف اللاعب (Player ID)</label>
+      <input id="pid" inputmode="numeric" placeholder="أدخل ID حساب فري فاير" />
+
+      <label for="tx">رقم عملية أو ملاحظة شام كاش</label>
+      <input id="tx" placeholder="مثال: تم التحويل عبر شام كاش" />
+
+      <button class="btn" id="submitOrder">تجهيز وحفظ الطلب</button>
+      <a class="btn wa" id="waLink" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+
+      <div class="sham">
+        <div>
+          <div style="font-size:12px;color:#94a3b8;">رمز التحويل — شام كاش</div>
+          <div class="code" id="shamCode">55efa5e2a5cc5560bd18c50db43698b8</div>
+        </div>
+        <button class="small-btn" id="copyBtn">نسخ الرمز</button>
+      </div>
+
+      <div class="receipt" id="receipt"></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 6px;font-size:18px;">تتبع طلبي</h2>
+      <div class="note">أدخل رقم الطلب (مثل ORD-101) أو معرف اللاعب (Player ID) لمعرفة هل الطلب قيد التنفيذ أو تم الشحن.</div>
+      <div class="track-row">
+        <input id="trackQuery" placeholder="رقم الطلب أو Player ID" />
+        <button class="btn" id="trackBtn">بحث</button>
+      </div>
+      <div id="trackResult" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="panel">
+      <button class="btn ghost" id="adminToggle">لوحة الإدارة</button>
+      <div class="admin" id="adminBox">
+        <label for="phoneInput">رقم واتساب استقبال الطلبات (بدون 0 دولي أو مع 963)</label>
+        <div class="track-row">
+          <input id="phoneInput" value="994894597" />
+          <button class="small-btn" id="savePhoneBtn">حفظ الرقم</button>
+        </div>
+
+        <div style="font-size:13px;color:#94a3b8;margin:14px 0 8px;">التحكم بالأسعار (ل.س) والتفعيل:</div>
+        <div id="adminPkgs"></div>
+
+        <div style="font-size:13px;color:#94a3b8;margin:14px 0 8px;">الطلبات وإدارة الحالة:</div>
+        <div id="ordersList"></div>
+
+        <div class="track-row" style="margin-top:12px;">
+          <button class="small-btn" id="exportBtn">تصدير JSON</button>
+          <button class="small-btn" id="importBtn">استيراد JSON</button>
+          <button class="small-btn" style="background:#ef4444;color:#fff;" id="resetPkgsBtn">استعادة الباقات</button>
+        </div>
+        <textarea id="jsonBox" rows="4" style="margin-top:10px;" placeholder="JSON للنسخ الاحتياطي أو الاستيراد"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS = "123890";
+    const SHAM_CODE = "55efa5e2a5cc5560bd18c50db43698b8";
+    const KEYS = {
+      pkgs: "chrome_store_syp_pkgs_v2",
+      orders: "chrome_store_syp_orders_v2",
+      phone: "chrome_store_syp_phone_v2"
+    };
+
+    const defaultPkgs = [
+      { name: "Diamonds 10 + 100", price: 139, available: true },
+      { name: "Diamonds 21 + 210", price: 279, available: true },
+      { name: "Diamonds 53 + 530", price: 698, available: true },
+      { name: "Diamonds 108 + 1080", price: 1397, available: true },
+      { name: "Diamonds 220 + 2200", price: 2788, available: true },
+      { name: "Weekly Membership", price: 292, available: true },
+      { name: "Monthly Membership", price: 1460, available: true }
+    ];
+
+    let pkgs = JSON.parse(localStorage.getItem(KEYS.pkgs) || "null") || defaultPkgs;
+    let orders = JSON.parse(localStorage.getItem(KEYS.orders) || "[]");
+    let phoneRaw = localStorage.getItem(KEYS.phone) || "994894597";
+    let selected = Math.max(0, pkgs.findIndex(p => p.available));
+    let lastOrder = null;
+
+    function normalizeWaPhone(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (!digits) return "963994894597";
+      if (digits.startsWith("963")) return digits;
+      if (digits.startsWith("0")) return "963" + digits.slice(1);
+      return "963" + digits;
+    }
+
+    function fmtSyp(n) {
+      return Number(n || 0).toLocaleString("en-US") + " ل.س";
+    }
+
+    function saveAll() {
+      localStorage.setItem(KEYS.pkgs, JSON.stringify(pkgs));
+      localStorage.setItem(KEYS.orders, JSON.stringify(orders));
+      localStorage.setItem(KEYS.phone, phoneRaw);
+    }
+
+    function buildOrderText(order) {
+      return [
+        "طلب شحن — كروم ستور",
+        "رقم الطلب: " + order.id,
+        "الباقة: " + order.pkg,
+        "السعر: " + fmtSyp(order.price),
+        "Player ID: " + order.pid,
+        "الدفع: شام كاش (" + SHAM_CODE + ")",
+        order.tx ? "ملاحظة/عملية: " + order.tx : "",
+        "الحالة: " + order.status
+      ].filter(Boolean).join("\n");
+    }
+
+    function updateWaLink() {
+      const waPhone = normalizeWaPhone(phoneRaw);
+      const p = pkgs[selected] || defaultPkgs[0];
+      const pid = document.getElementById("pid").value.trim() || "—";
+      const tx = document.getElementById("tx").value.trim();
+      const text = lastOrder
+        ? buildOrderText(lastOrder)
+        : `طلب شحن — كروم ستور\nالباقة: ${p.name}\nالسعر: ${fmtSyp(p.price)}\nPlayer ID: ${pid}\nالدفع: شام كاش (${SHAM_CODE})${tx ? `\nملاحظة: ${tx}` : ""}`;
+      document.getElementById("waLink").href = `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderPkgs() {
+      const wrap = document.getElementById("pkgs");
+      wrap.innerHTML = "";
+      pkgs.forEach((p, i) => {
+        const el = document.createElement("div");
+        el.className = "pkg" + (p.available ? "" : " disabled") + (i === selected && p.available ? " active" : "");
+        el.innerHTML =
+          `<div class="pkg-name">${p.name}</div>` +
+          `<div class="pkg-price">${fmtSyp(p.price)}</div>` +
+          `<div class="state ${p.available ? "ok" : "no"}">${p.available ? "متوفر" : "غير متوفر حالياً"}</div>`;
+        if (p.available) {
+          el.onclick = () => { selected = i; renderPkgs(); updateWaLink(); };
+        }
+        wrap.appendChild(el);
+      });
+
+      const active = pkgs[selected];
+      document.getElementById("summaryChip").textContent =
+        active && active.available ? `الإجمالي المحدد: ${fmtSyp(active.price)}` : "لا توجد باقة متاحة";
+    }
+
+    function renderAdmin() {
+      document.getElementById("phoneInput").value = phoneRaw;
+
+      const adminPkgs = document.getElementById("adminPkgs");
+      adminPkgs.innerHTML = "";
+      pkgs.forEach((p, i) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML =
+          `<span>${p.name}</span>` +
+          `<div style="display:flex;gap:8px;align-items:center;">` +
+          `<input class="price-input" type="number" min="0" value="${p.price}" data-p="${i}" />` +
+          `<button class="small-btn" style="background:#334155;color:#fff;" data-t="${i}">${p.available ? "إيقاف" : "تفعيل"}</button>` +
+          `</div>`;
+        row.querySelector(`[data-p="${i}"]`).onchange = (e) => {
+          pkgs[i].price = Math.max(0, Number(e.target.value || 0));
+          saveAll();
+          renderPkgs();
+          updateWaLink();
+        };
+        row.querySelector(`[data-t="${i}"]`).onclick = () => {
+          pkgs[i].available = !pkgs[i].available;
+          if (!pkgs[selected]?.available) {
+            const next = pkgs.findIndex(x => x.available);
+            selected = next === -1 ? 0 : next;
+          }
+          saveAll();
+          renderPkgs();
+          renderAdmin();
+          updateWaLink();
+        };
+        adminPkgs.appendChild(row);
+      });
+
+      const ordersList = document.getElementById("ordersList");
+      ordersList.innerHTML = orders.length ? "" : `<div class="row">لا توجد طلبات محفوظة بعد.</div>`;
+      orders.slice().reverse().forEach((o) => {
+        const isDone = o.status === "تم الشحن";
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML =
+          `<div><b>${o.id}</b> • ${o.pkg} (${fmtSyp(o.price)}) • ID: <b>${o.pid}</b><br><span class="badge ${isDone ? "done" : "wait"}">${o.status}</span></div>` +
+          `<button class="small-btn" style="background:${isDone ? "#f59e0b" : "#22c55e"};">${isDone ? "إعادة لقيد التنفيذ" : "تم الشحن"}</button>`;
+        row.querySelector("button").onclick = () => {
+          o.status = isDone ? "قيد التنفيذ (انتظار)" : "تم الشحن";
+          saveAll();
+          renderAdmin();
+          renderTracking();
+        };
+        ordersList.appendChild(row);
+      });
+    }
+
+    function renderTracking() {
+      const q = document.getElementById("trackQuery").value.trim().toLowerCase();
+      const box = document.getElementById("trackResult");
+      if (!q) { box.innerHTML = ""; return; }
+      const matches = orders.filter(o => o.id.toLowerCase().includes(q) || String(o.pid).toLowerCase().includes(q));
+      if (!matches.length) {
+        box.innerHTML = `<div class="row">لم يتم العثور على طلب مطابق.</div>`;
+        return;
+      }
+      box.innerHTML = matches.slice().reverse().map(o => {
+        const isDone = o.status === "تم الشحن";
+        return `<div class="row"><div><b>${o.id}</b> • ${o.pkg} • ID: ${o.pid}</div><span class="badge ${isDone ? "done" : "wait"}">${o.status}</span></div>`;
+      }).join("");
+    }
+
+    document.getElementById("copyBtn").onclick = () => {
+      navigator.clipboard?.writeText(SHAM_CODE);
+      alert("تم نسخ رمز شام كاش.");
+    };
+
+    document.getElementById("submitOrder").onclick = () => {
+      const p = pkgs[selected];
+      const pid = document.getElementById("pid").value.trim();
+      const tx = document.getElementById("tx").value.trim();
+      if (!p || !p.available) return alert("اختر باقة متوفرة أولاً.");
+      if (!pid) return alert("أدخل معرف اللاعب (Player ID).");
+
+      const order = {
+        id: "ORD-" + (100 + orders.length + 1),
+        pkg: p.name,
+        price: p.price,
+        pid,
+        tx,
+        status: "قيد التنفيذ (انتظار)"
+      };
+      orders.push(order);
+      lastOrder = order;
+      saveAll();
+
+      const rec = document.getElementById("receipt");
+      rec.style.display = "block";
+      rec.textContent = buildOrderText(order);
+
+      document.getElementById("trackQuery").value = order.id;
+      renderTracking();
+      renderAdmin();
+      updateWaLink();
+    };
+
+    document.getElementById("pid").oninput = updateWaLink;
+    document.getElementById("tx").oninput = updateWaLink;
+    document.getElementById("trackBtn").onclick = renderTracking;
+
+    document.getElementById("adminToggle").onclick = () => {
+      const pass = prompt("أدخل رمز الإدارة:");
+      if (pass === ADMIN_PASS) {
+        document.getElementById("adminBox").style.display = "block";
+        renderAdmin();
+      } else if (pass !== null) {
+        alert("الرمز غير صحيح.");
+      }
+    };
+
+    document.getElementById("savePhoneBtn").onclick = () => {
+      phoneRaw = document.getElementById("phoneInput").value.trim() || "994894597";
+      saveAll();
+      updateWaLink();
+      alert("تم حفظ رقم واتساب: " + normalizeWaPhone(phoneRaw));
+    };
+
+    document.getElementById("exportBtn").onclick = () => {
+      document.getElementById("jsonBox").value = JSON.stringify({ pkgs, orders, phoneRaw }, null, 2);
+    };
+
+    document.getElementById("importBtn").onclick = () => {
+      try {
+        const data = JSON.parse(document.getElementById("jsonBox").value);
+        if (Array.isArray(data.pkgs)) pkgs = data.pkgs;
+        if (Array.isArray(data.orders)) orders = data.orders;
+        if (data.phoneRaw) phoneRaw = String(data.phoneRaw);
+        saveAll();
+        renderPkgs();
+        renderAdmin();
+        updateWaLink();
+        alert("تم الاستيراد بنجاح.");
+      } catch {
+        alert("صيغة JSON غير صحيحة.");
+      }
+    };
+
+    document.getElementById("resetPkgsBtn").onclick = () => {
+      pkgs = JSON.parse(JSON.stringify(defaultPkgs));
+      selected = 0;
+      saveAll();
+      renderPkgs();
+      renderAdmin();
+      updateWaLink();
+    };
+
+    renderPkgs();
+    updateWaLink();
+  </script>
+</body>
+</html>
